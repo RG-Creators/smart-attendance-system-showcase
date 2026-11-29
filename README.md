@@ -13,32 +13,36 @@
 
 The Smart Attendance System is engineered with an isolated multi-tenant architecture designed to handle dual business verticals simultaneously without structural collisions:
 
-```
-+-------------------------------------------------------------------------------+
-|                       SUPER ADMIN GOVERNANCE ENGINE                           |
-|       - Global Tenant Provisioning & Health Telemetry                         |
-|       - Tiered Subscription Plan Management (Basic / Pro / Enterprise)        |
-+-------------------------------------------------------------------------------+
-                                        |
-                 +----------------------+----------------------+
-                 |                                             |
-                 v                                             v
-+----------------------------------+          +----------------------------------+
-|    TRACK 1: ACADEMIC INSTITUTION |          |   TRACK 2: CORPORATE MULTI-OFFICE|
-|  - Multi-Grade Class & Section   |          |  - Multi-Branch Geofencing       |
-|  - Subject-Teacher Matrix        |          |  - Shift & Break Calculations    |
-|  - Student Daily & Subject Logs  |          |  - Employee Real-Time Clock-in   |
-|  - Teacher Attendance Verification|         |  - Receptionist Kiosk Mode       |
-+----------------------------------+          +----------------------------------+
-                 |                                             |
-                 +----------------------+----------------------+
-                                        |
-                                        v
-+-------------------------------------------------------------------------------+
-|                         UNIFIED REPORTING & ANALYTICS                         |
-|   - Consolidated Attendance Percentages & Leave Analytics                     |
-|   - Automated Deficiency Alerts & Summary Reports                             |
-+-------------------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    subgraph GOV["SUPER ADMIN GOVERNANCE ENGINE"]
+        direction TB
+        G1["Global Tenant Provisioning & Health Telemetry"]
+        G2["Tiered Subscription Plan Management (Basic / Pro / Enterprise)"]
+    end
+
+    subgraph ACAD["TRACK 1: ACADEMIC INSTITUTIONS"]
+        direction TB
+        A1["Multi-Grade Class, Section & Subject-Teacher Matrix"]
+        A2["Student Daily & Subject Logs with Teacher Verification"]
+    end
+
+    subgraph CORP["TRACK 2: CORPORATE MULTI-BRANCH ENTERPRISES"]
+        direction TB
+        C1["Multi-Branch Geofencing & Shift / Break Calculations"]
+        C2["Employee Real-Time Clock-in & Receptionist Kiosk Mode"]
+    end
+
+    subgraph REP["UNIFIED REPORTING & ANALYTICS TIER"]
+        direction TB
+        R1["Consolidated Attendance Percentages & Leave Analytics"]
+        R2["Automated Deficiency Alerts & Exportable Audit Reports"]
+    end
+
+    GOV -->|Tenant Policy & Quota Dispatch| ACAD
+    GOV -->|Tenant Policy & Quota Dispatch| CORP
+    ACAD -->|Attendance Event Streams| REP
+    CORP -->|Attendance Event Streams| REP
 ```
 
 ---
